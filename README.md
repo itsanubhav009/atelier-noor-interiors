@@ -80,7 +80,15 @@ Nothing is required. See `.env.example`.
 
 Mobile, measured on the live site with Lighthouse 13.7.
 
-LIGHTHOUSE_TABLE
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/en` home | 98 | 100 | 100 | 100 | 2.0 s | 0 |
+| `/ar` home (RTL) | 99 | 100 | 100 | 100 | 1.7 s | 0 |
+| `/en/projects` | 98 | 100 | 100 | 100 | 2.2 s | 0 |
+| `/en/projects/palm-jumeirah-villa` | 99 | 100 | 100 | 100 | 1.7 s | 0 |
+| `/en/consultation` | 100 | 100 | 100 | 100 | 1.1 s | 0 |
+
+Measured 6 December 2026.
 
 SEO note: Atelier Noor is a sample business, so every page is `noindex` for all search engines and can never rank as a real studio. Only the Internet Archive's crawler is allowed, which is why Lighthouse's crawlability check passes.
 
