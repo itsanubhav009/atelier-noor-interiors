@@ -17,6 +17,7 @@ const plexArabic = IBM_Plex_Sans_Arabic({ variable: "--font-plex-arabic", subset
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://atelier-noor-interiors.vercel.app"
 
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
 }
