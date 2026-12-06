@@ -17,10 +17,14 @@ const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
 async function go(page: Page, url: string) {
   for (let i = 1; ; i++) {
     try {
+      // Start from a blank page so a client navigation left over from the previous
+      // page (prefetch, deployment-skew reload) can't interrupt this one.
+      await page.goto("about:blank")
       await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60_000 })
       return
     } catch (e) {
       if (i >= 3) throw e
+      await page.waitForTimeout(1500)
     }
   }
 }
@@ -188,12 +192,27 @@ async function video(browser: Browser) {
   const file = (await readdir(dir)).find((f) => f.endsWith(".webm"))
   if (file) await rename(path.join(dir, file), path.join(OUT, "walkthrough.webm"))
   await rm(dir, { recursive: true, force: true })
+  fitVideo(path.join(OUT, "walkthrough.webm"), 28)
   console.log("  ✓ walkthrough.webm")
   try {
     execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", path.join(OUT, "walkthrough.webm"), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-movflags", "+faststart", path.join(OUT, "walkthrough.mp4")])
     console.log("  ✓ walkthrough.mp4")
   } catch {
     console.log("  - ffmpeg not found, skipped mp4")
+  }
+}
+
+/** Live network time can push the recording past 30s; speed it up evenly to fit. */
+function fitVideo(file: string, maxSeconds: number) {
+  try {
+    const d = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file]).toString().trim())
+    if (!(d > maxSeconds)) return
+    const tmp = file.replace(/\.webm$/, ".fit.webm")
+    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", file, "-filter:v", `setpts=PTS*${(maxSeconds / d).toFixed(4)}`, "-an", "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "34", "-row-mt", "1", tmp])
+    execFileSync("mv", [tmp, file])
+    console.log(`  ✓ walkthrough sped up ${d.toFixed(1)}s → ${maxSeconds}s`)
+  } catch {
+    console.log("  - ffmpeg/ffprobe not found, video length not adjusted")
   }
 }
 
