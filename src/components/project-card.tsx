@@ -7,7 +7,7 @@ export function ProjectCard({ p, locale, categoryLabel, aspect = "aspect-[4/5]",
   return (
     <Link href={`/projects/${p.slug}`} className="group block" data-testid="project-card">
       <div className={`relative overflow-hidden bg-sand-deep ${aspect}`} data-reveal={priority ? undefined : "image"}>
-        <Image src={p.hero} alt={p.images[0].alt[locale]} fill sizes={sizes} priority={priority} quality={70} className="object-cover transition-transform duration-[1600ms] ease-an group-hover:scale-[1.035]" />
+        <Image src={p.hero} alt={p.images[0].alt[locale]} fill sizes={sizes} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} quality={70} className="object-cover transition-transform duration-[1600ms] ease-an group-hover:scale-[1.035]" />
       </div>
       <div className="mt-5 flex items-baseline justify-between gap-4 border-t border-line pt-4">
         <H className="font-display text-[1.75rem] leading-tight md:text-[2rem]">{p.title[locale]}</H>

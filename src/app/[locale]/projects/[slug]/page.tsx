@@ -48,7 +48,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
         </div>
       </header>
       <div className="relative mt-12 aspect-[4/3] w-full overflow-hidden bg-sand-deep md:aspect-[21/9]">
-        <Image src={p.hero} alt={p.images[0].alt[locale]} fill priority quality={70} sizes="100vw" className="object-cover" />
+        <Image src={p.hero} alt={p.images[0].alt[locale]} fill loading="eager" fetchPriority="high" quality={70} sizes="100vw" className="object-cover" />
       </div>
 
       <section className="an-container an-section grid gap-12 lg:grid-cols-12">

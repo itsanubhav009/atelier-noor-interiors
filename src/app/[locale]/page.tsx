@@ -35,7 +35,7 @@ export default async function Home() {
         </div>
         <div className="relative lg:col-span-7">
           <div className="relative aspect-[4/5] overflow-hidden bg-sand-deep sm:aspect-[5/4] lg:aspect-auto lg:h-[min(48rem,calc(100dvh-9.5rem))] lg:-me-[var(--an-gutter)]">
-            <Image src="/images/palm-living.jpg" alt={projects[0].images[0].alt[locale]} fill priority quality={70} sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
+            <Image src="/images/palm-living.jpg" alt={projects[0].images[0].alt[locale]} fill loading="eager" fetchPriority="high" quality={70} sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
           </div>
           <p className="mt-3 text-sm text-muted">{projects[0].title[locale]} · {projects[0].location[locale]}</p>
         </div>
