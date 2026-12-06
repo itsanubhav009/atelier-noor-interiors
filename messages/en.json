@@ -1,0 +1,262 @@
+{
+  "meta": {
+    "title": "Atelier Noor · Interior architecture in Dubai and London",
+    "description": "An interior design studio in Dubai and London. Homes, offices and hospitality spaces designed around light, material and the way you live.",
+    "projects": "Projects",
+    "services": "Services",
+    "studio": "Studio & process",
+    "consultation": "Book a consultation",
+    "contact": "Contact",
+    "admin": "Enquiries"
+  },
+  "nav": {
+    "projects": "Projects",
+    "services": "Services",
+    "studio": "Studio",
+    "contact": "Contact",
+    "consult": "Book a consultation",
+    "switch": "عربي",
+    "switchLabel": "Switch to Arabic",
+    "menu": "Menu",
+    "close": "Close menu",
+    "skip": "Skip to content",
+    "home": "Atelier Noor home"
+  },
+  "home": {
+    "eyebrow": "Interior architecture · Dubai & London",
+    "title": "Rooms that hold the light.",
+    "lead": "We design homes, workplaces and hospitality spaces in Dubai and London around three things: daylight, honest materials and the way you actually live.",
+    "cta": "Book a consultation",
+    "ctaSecondary": "See our projects",
+    "statement": "Noor means light. Every project starts with where the sun falls, then the materials that catch it, then the furniture that lets a room be used, not just looked at.",
+    "featured": "Selected work",
+    "featuredLead": "Six recent projects across villas, townhouses, offices and hotels.",
+    "allProjects": "All projects",
+    "beforeAfter": "From drawing to room",
+    "beforeAfterLead": "Drag the line. On the left, the concept drawing we presented. On the right, the room as delivered.",
+    "drawing": "Drawing",
+    "completed": "Completed",
+    "servicesTitle": "What we do",
+    "processTitle": "How a project runs",
+    "materialsTitle": "The material library",
+    "materialsLead": "Samples we return to, chosen for how they age in Gulf heat and London damp.",
+    "consultTitle": "Start with a conversation",
+    "consultLead": "Tell us about the space in a few short steps. We reply within two working days with next steps and a fee range.",
+    "reviewsTitle": "Client reviews",
+    "reviewsBody": "Not connected yet. When the studio links its Google Business Profile, its latest public reviews appear here, word for word.",
+    "reviewsLabel": "Google reviews"
+  },
+  "projects": {
+    "title": "Projects",
+    "lead": "Homes, workplaces and hospitality spaces, each designed from the light in.",
+    "all": "All",
+    "residential": "Residential",
+    "commercial": "Commercial",
+    "hospitality": "Hospitality",
+    "filter": "Filter projects",
+    "empty": "No projects in this category yet.",
+    "view": "View project",
+    "location": "Location",
+    "size": "Size",
+    "scope": "Scope",
+    "year": "Completed",
+    "story": "The brief",
+    "approach": "Our approach",
+    "palette": "Material palette",
+    "gallery": "Gallery",
+    "openGallery": "Open image {n} of {total}",
+    "next": "Next project",
+    "back": "All projects",
+    "beforeAfterTitle": "Before & after",
+    "beforeAfterNote": "Concept drawing against the completed room. Drag to compare.",
+    "prev": "Previous image",
+    "nextImage": "Next image",
+    "slide": "Image {n} of {total}"
+  },
+  "services": {
+    "title": "Services",
+    "lead": "Full interior architecture, or just the part you need.",
+    "fees": "How we charge",
+    "feesBody": "Design fees are fixed after a site visit, based on floor area and scope. As a guide, full design runs from AED 450 per m² in Dubai and £180 per m² in London. Procurement and site supervision are quoted separately.",
+    "items": [
+      {
+        "title": "Interior architecture",
+        "body": "Layouts, joinery, lighting and the shell itself: walls, ceilings, floors and openings, drawn to construction detail."
+      },
+      {
+        "title": "Full design and styling",
+        "body": "Furniture, fabric, art and accessories, sourced and installed so the keys come back to a finished home."
+      },
+      {
+        "title": "Hospitality and F&B",
+        "body": "Lobbies, lounges, restaurants and guest rooms that work at full capacity and still feel calm at 3pm."
+      },
+      {
+        "title": "Workplaces",
+        "body": "Offices that support focus and meeting in equal measure, with acoustics and daylight treated as first-order problems."
+      },
+      {
+        "title": "Procurement",
+        "body": "One order book across trade suppliers in the UAE, UK and Europe, with lead times tracked and deliveries inspected."
+      },
+      {
+        "title": "Site supervision",
+        "body": "Weekly site visits, snag lists and a single point of contact between you and every contractor."
+      }
+    ]
+  },
+  "studio": {
+    "title": "Studio & process",
+    "lead": "A small team across two cities, working the same way on a villa or a hotel floor.",
+    "storyTitle": "Why light first",
+    "story": "In Dubai, light is something to filter. In London, it is something to chase. Working in both taught us to design every room from its windows outward: where the sun lands at nine and at four, what it does to a wall finish, and which colours hold up in it.",
+    "teamTitle": "The team",
+    "team": [
+      {
+        "initials": "LK",
+        "role": "Principal designer"
+      },
+      {
+        "initials": "SM",
+        "role": "Interior architect"
+      },
+      {
+        "initials": "RA",
+        "role": "Project director"
+      },
+      {
+        "initials": "JT",
+        "role": "Procurement lead"
+      }
+    ],
+    "process": [
+      {
+        "title": "Consultation",
+        "body": "A call or site visit to understand the space, how you use it and what success looks like. Free, no obligation."
+      },
+      {
+        "title": "Concept",
+        "body": "Plans, a material palette and concept drawings. Two rounds of revisions are included."
+      },
+      {
+        "title": "Detailed design",
+        "body": "Construction drawings, lighting, joinery and a full specification with costs."
+      },
+      {
+        "title": "Delivery",
+        "body": "Procurement, site supervision and installation, finished with a walk-through and a care guide for every material."
+      }
+    ]
+  },
+  "consult": {
+    "title": "Book a consultation",
+    "lead": "Six short steps. Photos are optional, and nothing is binding.",
+    "stepOf": "Step {n} of {total}",
+    "back": "Back",
+    "next": "Continue",
+    "submit": "Send enquiry",
+    "sending": "Sending…",
+    "steps": {
+      "space": "What kind of space?",
+      "size": "How big is it?",
+      "budget": "What's your budget?",
+      "timeline": "When would you like to start?",
+      "photos": "Any photos of the space?",
+      "details": "How do we reach you?"
+    },
+    "spaceTypes": {
+      "villa": "Villa",
+      "apartment": "Apartment",
+      "townhouse": "Townhouse",
+      "office": "Office",
+      "restaurant": "Restaurant or café",
+      "hotel": "Hotel or serviced apartments",
+      "retail": "Retail"
+    },
+    "where": "Where is the project?",
+    "dubai": "Dubai / UAE",
+    "london": "London / UK",
+    "elsewhere": "Elsewhere",
+    "unit": "Unit",
+    "sizes": {
+      "s": "Under {a}",
+      "m": "{a} to {b}",
+      "l": "{a} to {b}",
+      "xl": "Over {a}"
+    },
+    "budgetNote": "Budget for design, furniture and works together. A range is fine.",
+    "timelines": {
+      "now": "As soon as possible",
+      "q": "In 1 to 3 months",
+      "h": "In 3 to 6 months",
+      "later": "Later, just exploring"
+    },
+    "photosNote": "Optional. Up to 3 photos, so we can see what we're working with. They stay on this device in the demo.",
+    "addPhotos": "Add photos",
+    "removePhoto": "Remove photo {n}",
+    "photoError": "That file isn't an image we can read. Try a JPG or PNG.",
+    "name": "Your name",
+    "email": "Email",
+    "phone": "Phone",
+    "message": "Anything else we should know?",
+    "messageHint": "Optional",
+    "whatsapp": "Send me updates on WhatsApp",
+    "whatsappHint": "We'll only message about this enquiry. Reply STOP any time.",
+    "required": "Required",
+    "invalidEmail": "Enter an email like name@example.com",
+    "invalidPhone": "Enter a phone number with at least 8 digits",
+    "chooseOne": "Choose one to continue",
+    "review": "Your enquiry",
+    "successTitle": "Thank you, {name}",
+    "successBody": "Your enquiry {ref} is with the studio. We reply within two working days.",
+    "successWhatsapp": "We'll also send updates on WhatsApp.",
+    "another": "Start another enquiry",
+    "error": "Something went wrong sending your enquiry. It's saved on this device; try again in a moment."
+  },
+  "contact": {
+    "title": "Contact",
+    "lead": "Two studios, one team. Visits are by appointment.",
+    "dubai": "Dubai studio",
+    "london": "London studio",
+    "hours": "Sunday to Thursday, 9am to 6pm",
+    "hoursLondon": "Monday to Friday, 9am to 6pm",
+    "email": "Email",
+    "phone": "Phone",
+    "phoneNote": "Number shown for illustration only",
+    "press": "Press and partnerships"
+  },
+  "footer": {
+    "tagline": "Interior architecture in Dubai and London.",
+    "product": "Atelier Noor is a Boolean Works product · booleanworks.com",
+    "sample": "Business details shown are sample content.",
+    "credits": "Photography: Pexels contributors (see README)."
+  },
+  "admin": {
+    "title": "Enquiries",
+    "lead": "Every consultation request, newest first. Stored in this browser for the demo.",
+    "empty": "No enquiries yet. Submit the consultation form and it appears here.",
+    "search": "Search enquiries",
+    "status": "Status",
+    "statuses": {
+      "new": "New",
+      "contacted": "Contacted",
+      "proposal": "Proposal sent",
+      "won": "Won",
+      "lost": "Closed"
+    },
+    "received": "Received",
+    "export": "Export CSV",
+    "reset": "Reset demo data",
+    "photos": "Photos",
+    "noPhotos": "No photos",
+    "whatsappYes": "WhatsApp updates: yes",
+    "whatsappNo": "WhatsApp updates: no",
+    "close": "Close",
+    "filterAll": "All"
+  },
+  "notFound": {
+    "title": "This room doesn't exist",
+    "body": "The page may have moved. The projects are still here.",
+    "cta": "See projects"
+  }
+}

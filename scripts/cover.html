@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Atelier Noor cover</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400&display=block" rel="stylesheet" />
+<style>
+  :root { --sand: #ede6db; --deep: #e3d9c9; --paper: #f6f1e9; --char: #1c1b19; --muted: #5c564d; --brass: #b08d57; --brass-ink: #74572a; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 100%; height: 100%; }
+  body { background: var(--sand); color: var(--char); font-family: Inter, sans-serif; overflow: hidden; position: relative; }
+  .serif { font-family: "Cormorant Garamond", serif; font-weight: 400; letter-spacing: -.02em; }
+  .ar { font-family: "IBM Plex Sans Arabic", sans-serif; font-weight: 300; }
+  .eyebrow { font-size: 15px; letter-spacing: .24em; text-transform: uppercase; color: var(--brass-ink); }
+  .print { position: absolute; background: var(--paper); padding: 14px; box-shadow: 0 1px 0 rgba(28,27,25,.06), 0 40px 80px -40px rgba(28,27,25,.45); }
+  .print img { display: block; width: 100%; }
+  .print .cap { margin-top: 10px; display: flex; justify-content: space-between; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .phone { position: absolute; padding: 10px; border-radius: 46px; background: var(--char); box-shadow: 0 50px 90px -40px rgba(28,27,25,.7); container-type: inline-size; }
+  .phone .scr { border-radius: 37px; overflow: hidden; background: var(--sand); }
+  .phone .status { height: 11cqw; display: flex; align-items: center; justify-content: space-between; padding: 1cqw 8cqw 0 9cqw; font: 600 4cqw Inter, sans-serif; color: var(--char); }
+  .phone img { display: block; width: 100%; }
+  .rule { position: absolute; height: 1px; background: var(--brass); }
+  .vrule { position: absolute; width: 1px; background: rgba(28,27,25,.16); }
+</style>
+</head>
+<body>
+<script>
+const q = new URLSearchParams(location.search)
+const mode = q.get("mode") || "cover"
+const S = (n) => `../screenshots/${n}.png`
+const print = (img, style, capL = "", capR = "") => `<div class="print" style="${style}"><img src="${S(img)}">${capL || capR ? `<div class="cap"><span>${capL}</span><span>${capR}</span></div>` : ""}</div>`
+const phone = (img, style) => `<div class="phone" style="${style}"><div class="scr"><div class="status"><span>9:41</span><span>●●●</span></div><img src="${S(img)}"></div></div>`
+let html = ""
+if (mode === "cover") {
+  html = `
+  <div class="vrule" style="left:620px;top:0;bottom:0"></div>
+  <div style="position:absolute;left:84px;top:84px;width:500px">
+    <p class="eyebrow">Interior design website</p>
+    <h1 class="serif" style="font-size:118px;line-height:.9;margin-top:26px">Atelier<br>Noor</h1>
+    <p class="ar" style="font-size:40px;margin-top:14px;color:var(--muted)" dir="rtl">أتيليه نور</p>
+    <div class="rule" style="position:relative;width:90px;margin-top:34px"></div>
+    <p style="font-size:22px;line-height:1.5;margin-top:30px;color:#3a3733">A bilingual portfolio for studios in Dubai and London. English and Arabic with a full right-to-left layout, before/after sliders and a six-step consultation form.</p>
+    <p class="eyebrow" style="margin-top:34px;font-size:13px">booleanworks.com</p>
+  </div>
+  ${print("desktop-home", "left:680px;top:84px;width:860px", "English", "Dubai · London")}
+  ${print("desktop-home-ar", "left:840px;top:640px;width:700px", "العربية", "Right to left")}
+  ${phone("mobile-home-ar", "left:640px;top:560px;width:270px")}`
+} else if (mode === "fiverr" || mode === "og") {
+  const og = mode === "og"
+  html = `
+  <div style="position:absolute;left:56px;top:${og ? 60 : 72}px;width:${og ? 440 : 470}px">
+    <p class="eyebrow" style="font-size:13px">Interior design website · EN / عربي</p>
+    <h1 class="serif" style="font-size:${og ? 92 : 100}px;line-height:.9;margin-top:22px">Atelier Noor</h1>
+    <p style="font-size:${og ? 19 : 21}px;line-height:1.5;margin-top:22px;color:#3a3733">Bilingual, right-to-left ready portfolio with before/after sliders and a consultation form.</p>
+  </div>
+  ${print("desktop-projects", `left:${og ? 540 : 580}px;top:${og ? 60 : 70}px;width:${og ? 620 : 660}px;padding:10px`)}
+  ${phone("mobile-home-ar", `left:${og ? 470 : 510}px;top:${og ? 250 : 300}px;width:${og ? 190 : 215}px;padding:7px;border-radius:34px`)}`
+} else if (mode === "dribbble") {
+  html = `
+  <div style="position:absolute;left:84px;top:80px;right:84px;display:flex;justify-content:space-between;align-items:baseline">
+    <p class="serif" style="font-size:34px">Atelier Noor <span class="ar" style="font-size:22px;color:var(--muted);margin-left:10px">أتيليه نور</span></p>
+    <p class="eyebrow" style="font-size:13px">From drawing to room</p>
+  </div>
+  ${print("detail-before-after", "left:84px;top:170px;width:1432px;padding:18px")}
+  <p class="serif" style="position:absolute;left:84px;bottom:70px;font-size:30px;font-style:italic;color:var(--muted)">Drag the line. Concept drawing on the left, the room as delivered on the right.</p>`
+} else if (mode === "frame") {
+  html = `
+  <div style="position:absolute;left:96px;top:78px;right:96px">
+    <p class="eyebrow">Atelier Noor <span class="ar" style="letter-spacing:0;text-transform:none;margin-left:8px">أتيليه نور</span></p>
+    <h1 class="serif" style="font-size:76px;line-height:1;margin-top:20px">${q.get("title")}</h1>
+    <p style="font-size:24px;margin-top:14px;color:#3a3733">${q.get("sub")}</p>
+  </div>
+  ${print(q.get("shot"), "left:96px;top:340px;width:1408px")}`
+} else if (mode === "bilingual") {
+  html = `
+  <div style="position:absolute;left:96px;top:78px;right:96px">
+    <p class="eyebrow">Atelier Noor <span class="ar" style="letter-spacing:0;text-transform:none;margin-left:8px">أتيليه نور</span></p>
+    <h1 class="serif" style="font-size:76px;line-height:1;margin-top:20px">${q.get("title")}</h1>
+    <p style="font-size:24px;margin-top:14px;color:#3a3733">${q.get("sub")}</p>
+  </div>
+  ${print("desktop-home", "left:96px;top:340px;width:690px", "English", "LTR")}
+  ${print("desktop-home-ar", "left:814px;top:340px;width:690px", "العربية", "RTL")}
+  ${print("mobile-home", "left:260px;top:820px;width:200px;padding:8px")}
+  ${print("mobile-home-ar", "left:1140px;top:820px;width:200px;padding:8px")}`
+} else if (mode === "phones") {
+  const shots = (q.get("shots") || "").split(",")
+  html = `
+  <div style="position:absolute;left:96px;top:78px;right:96px">
+    <p class="eyebrow">Atelier Noor <span class="ar" style="letter-spacing:0;text-transform:none;margin-left:8px">أتيليه نور</span></p>
+    <h1 class="serif" style="font-size:76px;line-height:1;margin-top:20px">${q.get("title")}</h1>
+    <p style="font-size:24px;margin-top:14px;color:#3a3733">${q.get("sub")}</p>
+  </div>
+  ${shots.map((s, i) => phone(s, `left:${230 + i * 410}px;top:${i === 1 ? 330 : 380}px;width:330px`)).join("")}`
+}
+document.body.insertAdjacentHTML("beforeend", html)
+</script>
+</body>
+</html>

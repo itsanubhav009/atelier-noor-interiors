@@ -1,26 +1,108 @@
 @import "tailwindcss";
+@import "yet-another-react-lightbox/styles.css";
+
+/* ==========================================================================
+   Atelier Noor — editorial luxury.
+   Sand, charcoal, brass. Cormorant for display, Inter for text, IBM Plex Sans
+   Arabic for Arabic. Asymmetric grids, slow and precise motion.
+   ========================================================================== */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --an-sand: #ede6db;
+  --an-sand-deep: #e3d9c9;
+  --an-paper: #f6f1e9;
+  --an-charcoal: #1c1b19;
+  --an-ink-2: #3a3733;
+  --an-muted: #5c564d; /* 5.6:1 on sand */
+  --an-brass: #b08d57; /* decorative / large text only */
+  --an-brass-ink: #74572a; /* brass for small text, 5:1 on sand */
+  --an-line: rgb(28 27 25 / 0.16);
+  --an-line-soft: rgb(28 27 25 / 0.08);
+
+  --an-ease: cubic-bezier(0.19, 1, 0.22, 1); /* expo out: slow, precise */
+  --an-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --an-dur: 700ms;
+  --an-dur-slow: 1200ms;
+
+  --an-gutter: clamp(1.25rem, 0.5rem + 3vw, 3.5rem);
+  --an-section: clamp(5rem, 3rem + 8vw, 11rem);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-cormorant), "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-plex-arabic), var(--font-inter), sans-serif;
+
+  --color-sand: var(--an-sand);
+  --color-sand-deep: var(--an-sand-deep);
+  --color-paper: var(--an-paper);
+  --color-charcoal: var(--an-charcoal);
+  --color-ink-2: var(--an-ink-2);
+  --color-muted: var(--an-muted);
+  --color-brass: var(--an-brass);
+  --color-brass-ink: var(--an-brass-ink);
+  --color-line: var(--an-line);
+  --color-line-soft: var(--an-line-soft);
+
+  --text-mega: clamp(3.25rem, 1.4rem + 7.6vw, 8.75rem);
+  --text-mega--line-height: 0.9;
+  --text-mega--letter-spacing: -0.035em;
+  --text-h1: clamp(2.5rem, 1.5rem + 4vw, 5.25rem);
+  --text-h1--line-height: 0.98;
+  --text-h1--letter-spacing: -0.025em;
+  --text-h2: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+  --text-h2--line-height: 1.02;
+  --text-h2--letter-spacing: -0.02em;
+
+  --ease-an: var(--an-ease);
+  --ease-an-in-out: var(--an-ease-in-out);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--an-sand);
+  color: var(--an-charcoal);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 6rem;
 }
-
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--an-sand);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+/* Arabic: its own typeface and generous line height; display serif swaps to Plex Arabic light. */
+html[lang="ar"] body { font-family: var(--font-arabic); line-height: 1.9; }
+html[lang="ar"] .font-display { font-family: var(--font-arabic); font-weight: 300; letter-spacing: 0 !important; line-height: 1.25; }
+html[lang="ar"] .an-eyebrow { letter-spacing: 0; text-transform: none; font-size: 0.9375rem; }
+
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--an-charcoal); color: var(--an-sand); }
+@layer base {
+  :focus-visible { outline: 2px solid var(--an-charcoal); outline-offset: 3px; }
+}
+
+.an-container { width: 100%; max-width: 92rem; margin-inline: auto; padding-inline: var(--an-gutter); }
+.an-section { padding-block: var(--an-section); }
+.an-eyebrow { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--an-brass-ink); }
+.an-rule { height: 1px; background: var(--an-line); }
+.an-link { background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size var(--an-dur) var(--an-ease); }
+.an-link:hover { background-size: 100% 1px; }
+html[dir="rtl"] .an-link { background-position: 100% 100%; }
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Before/after handle */
+.an-compare [data-rcs="handle-container"] { color: var(--an-paper); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
